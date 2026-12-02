@@ -1,40 +1,42 @@
 /**
  * Headline SSF figures — transcribed from the Fund's "दैनिक संक्षेप रिपोर्ट"
- * image published at ssf.gov.np/summary-report (report dated वि.सं. २०८३ असोज ३०).
- * Update when the Fund publishes a newer report; keep the date fields in sync.
+ * image published at ssf.gov.np/summary-report (report dated वि.सं. २०८३ मंसिर १०,
+ * Thursday 2026-11-26). Province and scheme rows were checked to sum to the
+ * printed totals. Update when the Fund publishes a newer report; keep the date
+ * fields in sync.
  */
 
-export const SSF_STATS_AS_OF_BS = "२०८३ असोज ३०";
-export const SSF_STATS_AS_OF_ISO = "2026-10-16";
+export const SSF_STATS_AS_OF_BS = "२०८३ मंसिर १०";
+export const SSF_STATS_AS_OF_ISO = "2026-11-26";
 export const SSF_STATS_SOURCE_URL = "https://ssf.gov.np/summary-report";
 
 export const ssfStats = {
-  employers: 23_807,
+  employers: 24_006,
   contributors: {
-    formal: 790_083,
-    foreign: 2_450_958,
-    informal: 1_168,
-    selfEmployed: 1_492,
-    total: 3_243_701,
+    formal: 800_436,
+    foreign: 2_500_852,
+    informal: 1_210,
+    selfEmployed: 1_588,
+    total: 3_304_086,
   },
-  /** NPR, total contribution collected to date (१२९ अर्ब ६४ करोड) */
-  collectionNpr: 129_64_00_00_000,
+  /** NPR, total contribution collected to date (१३३ अर्ब २६ करोड) */
+  collectionNpr: 133_26_00_00_000,
   claims: {
     /** number of contributors who have claimed */
-    claimants: 327_779,
+    claimants: 332_873,
     /** number of claims paid */
-    paid: 1_477_361,
-    /** NPR paid out (२२ अर्ब ९० करोड) */
-    paidNpr: 22_90_00_00_000,
+    paid: 1_521_959,
+    /** NPR paid out (२३ अर्ब २६ करोड — sum of the four scheme rows) */
+    paidNpr: 23_26_00_00_000,
   },
   formalByProvince: {
-    koshi: { employers: 2_703, contributors: 92_405 },
-    madhesh: { employers: 1_321, contributors: 38_308 },
-    bagmati: { employers: 15_551, contributors: 571_179 },
-    gandaki: { employers: 1_428, contributors: 37_324 },
-    lumbini: { employers: 2_110, contributors: 40_491 },
-    karnali: { employers: 314, contributors: 4_332 },
-    sudurpashchim: { employers: 380, contributors: 6_044 },
+    koshi: { employers: 2_769, contributors: 93_373 },
+    madhesh: { employers: 1_321, contributors: 38_610 },
+    bagmati: { employers: 15_551, contributors: 577_800 },
+    gandaki: { employers: 1_487, contributors: 37_941 },
+    lumbini: { employers: 2_184, contributors: 41_998 },
+    karnali: { employers: 314, contributors: 4_534 },
+    sudurpashchim: { employers: 380, contributors: 6_180 },
   },
 } as const;
 
