@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { blogPosts, blogPostBySlug, sortedBlogPosts } from "@/content/blog";
 import { articleBySlug } from "@/content/articles";
 import { ContentBlocks } from "@/components/content-blocks";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
+import { courseTopicFor } from "@/content/ssf-course";
 import { RichText } from "@/components/rich-text";
 import { Icon } from "@/components/icons";
 import { Breadcrumbs, Callout } from "@/components/ui";
@@ -118,6 +120,7 @@ export default async function BlogPostPage({
         <PostHeader locale={locale} category={db.category} title={db.title} excerpt={db.excerpt} />
         <article className="container-narrow py-10 md:py-12">
           <RichText text={db.body} />
+          <SsfCourseCta placement="blog-post" topic={courseTopicFor(db.slug, db.title)} className="mt-12" />
           <Link
             href="/request"
             className="group mt-12 flex items-center gap-3.5 rounded-2xl bg-action-500 p-4 text-white shadow-sm transition hover:bg-action-600"
@@ -243,6 +246,13 @@ export default async function BlogPostPage({
             )}
           </div>
         )}
+
+        {/* Free SSF course — where every SSF update now goes */}
+        <SsfCourseCta
+          placement="blog-post"
+          topic={courseTopicFor(base.slug, base.tags.join(" "), base.title)}
+          className="mt-12"
+        />
 
         {/* Related posts */}
         {related.length > 0 && (

@@ -1,16 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 import { BrandMark, Icon, type IconName } from "./icons";
+import { ssfCourseUrl } from "@/content/ssf-course";
+import { trackEvent } from "@/lib/analytics";
 
 interface NavItem {
   href: string;
   label: string;
   icon: IconName;
   desc?: string;
+  /** Off-site link (opens in a new tab, never locale-prefixed). */
+  external?: boolean;
+}
+
+/** Locale-aware Link for site pages; plain new-tab anchor for off-site items. */
+function ItemLink({ item, className, children }: { item: NavItem; className: string; children: ReactNode }) {
+  if (item.external) {
+    return (
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener"
+        className={className}
+        onClick={() => trackEvent("cta_click", { cta: "ssf_course", location: "header-nav" })}
+      >
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={item.href} className={className}>
+      {children}
+    </Link>
+  );
 }
 interface NavGroup {
   key: string;
@@ -49,6 +75,13 @@ export function SiteHeader() {
       items: [
         { href: "/school", label: t("school"), icon: "school", desc: isEn ? "8 topics · guides + videos" : "८ विषय · guide + भिडियो" },
         { href: "/school/courses", label: t("courses"), icon: "grad", desc: t("coursesDesc") },
+        {
+          href: ssfCourseUrl("header-nav"),
+          label: isEn ? "SSF Full Course 2026 ↗" : "SSF पूर्ण कोर्स २०२६ ↗",
+          icon: "grad",
+          desc: isEn ? "Free · 75 video lessons · our SSF update channel" : "निःशुल्क · ७५ भिडियो पाठ · SSF अपडेट यहीँ",
+          external: true,
+        },
         { href: "/sector", label: t("sectors"), icon: "compass" },
         { href: "/faq", label: t("faq"), icon: "help" },
         { href: "/blog", label: t("blog"), icon: "newspaper" },
@@ -140,9 +173,9 @@ export function SiteHeader() {
                 <div className="rounded-2xl border border-ink-200 bg-white p-2 shadow-pop">
                   <p className="px-3 pb-2 pt-1.5 text-xs text-ink-400">{g.desc}</p>
                   {g.items.map((it) => (
-                    <Link
+                    <ItemLink
                       key={it.href}
-                      href={it.href}
+                      item={it}
                       className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition hover:bg-primary-50 ${
                         isActive(it.href) ? "bg-primary-50 text-primary-800" : "text-ink-800"
                       }`}
@@ -154,7 +187,7 @@ export function SiteHeader() {
                         <span className="block font-semibold">{it.label}</span>
                         {it.desc && <span className="block text-xs text-ink-400">{it.desc}</span>}
                       </span>
-                    </Link>
+                    </ItemLink>
                   ))}
                 </div>
               </div>
@@ -260,15 +293,15 @@ export function SiteHeader() {
                 <ul className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
                   {g.items.map((it) => (
                     <li key={it.href}>
-                      <Link
-                        href={it.href}
+                      <ItemLink
+                        item={it}
                         className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] ${
                           isActive(it.href) ? "bg-primary-50 font-semibold text-primary-800" : "text-ink-800 hover:bg-ink-50"
                         }`}
                       >
                         <Icon name={it.icon} size={18} className="text-ink-500" />
                         {it.label}
-                      </Link>
+                      </ItemLink>
                     </li>
                   ))}
                 </ul>

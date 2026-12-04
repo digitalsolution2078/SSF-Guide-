@@ -15,6 +15,7 @@ import { CountryPanel } from "@/components/foreign/country-panel";
 import { ForeignCta } from "@/components/foreign/foreign-cta";
 import { Icon, type IconName } from "@/components/icons";
 import { Callout, LinkCard, PageHero, SectionHead, Stat } from "@/components/ui";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 const OFFICIAL_CONCESSIONS_URL =
   "https://ssf.gov.np/services/arrangements-related-to-discounts-and-concessions-received-by-workers-in-foreign-employment";
@@ -154,6 +155,11 @@ export default async function ForeignHubPage({
           <Stat value={`${n(FOREIGN_EMPLOYMENT_RULE_V1.allocation.oldAge)}%`} label={isEn ? "Goes to your old age" : "तपाईंको वृद्ध अवस्थामा"} hint={isEn ? `${FOREIGN_EMPLOYMENT_RULE_V1.allocation.protection}% to protection schemes` : `${n(FOREIGN_EMPLOYMENT_RULE_V1.allocation.protection)}% सुरक्षा योजनामा`} />
         </div>
       </section>
+
+      {/* Free SSF course — chapter 13 is for foreign-employment workers */}
+      <div className="container-page pb-10">
+        <SsfCourseCta placement="foreign-hub" topic="foreign" />
+      </div>
 
       {/* Country panel */}
       <section id="country" className="scroll-mt-20 border-y border-ink-200 bg-ink-50">

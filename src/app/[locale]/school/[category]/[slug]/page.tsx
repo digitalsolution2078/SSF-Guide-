@@ -7,6 +7,8 @@ import { faqs } from "@/content/faqs";
 import { videoById } from "@/content/videos";
 import { lessonsForArticle } from "@/content/courses";
 import { ContentBlocks } from "@/components/content-blocks";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
+import { courseTopicFor } from "@/content/ssf-course";
 import { LessonProgress } from "@/components/lesson-progress";
 import { SourceBlock, VerificationBadge } from "@/components/verification-badge";
 import { YouTubeEmbed } from "@/components/youtube-embed";
@@ -260,8 +262,15 @@ export default async function ArticlePage({
           </section>
         )}
 
+        {/* Free SSF course — video lessons for this topic */}
+        <SsfCourseCta
+          placement="school-article"
+          topic={courseTopicFor(article.slug, article.categorySlug)}
+          className="mt-12"
+        />
+
         {/* CTAs */}
-        <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {article.relatedCalculatorHref && (
             <Link
               href={article.relatedCalculatorHref}

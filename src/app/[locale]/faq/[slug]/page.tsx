@@ -4,6 +4,8 @@ import { faqs, faqBySlug } from "@/content/faqs";
 import { articleBySlug } from "@/content/articles";
 import { videoById } from "@/content/videos";
 import { ContentBlocks } from "@/components/content-blocks";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
+import { courseTopicFor } from "@/content/ssf-course";
 import { SourceBlock, VerificationBadge } from "@/components/verification-badge";
 import { YouTubeEmbed } from "@/components/youtube-embed";
 import { RichText } from "@/components/rich-text";
@@ -200,6 +202,13 @@ export default async function FaqPage({
             ))}
           </div>
         )}
+
+        <SsfCourseCta
+          placement="faq"
+          variant="inline"
+          topic={courseTopicFor(base.slug, base.question)}
+          className="mt-8"
+        />
 
         <div className="mt-8">
           <SourceBlock sourceKeys={faq.sourceKeys} />

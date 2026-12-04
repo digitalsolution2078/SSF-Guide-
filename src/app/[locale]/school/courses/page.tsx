@@ -5,6 +5,7 @@ import { CourseCards } from "@/components/course-cards";
 import { Icon } from "@/components/icons";
 import { Callout, PageHero } from "@/components/ui";
 import { pageSeo } from "@/lib/seo";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 export async function generateMetadata({
   params,
@@ -63,6 +64,10 @@ export default async function CoursesPage({
           ))}
         </div>
       </PageHero>
+
+      <div className="container-page pt-10 md:pt-12">
+        <SsfCourseCta placement="school-courses" variant="banner" />
+      </div>
 
       <section className="container-page py-12 md:py-14">
         <CourseCards />

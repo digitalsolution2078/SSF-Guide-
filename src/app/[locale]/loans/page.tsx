@@ -16,6 +16,7 @@ import { LoanCalculator } from "@/components/loan-calculator";
 import { LoanSavingsComparison } from "@/components/loan-savings-comparison";
 import { Icon, type IconName } from "@/components/icons";
 import { Callout, PageHero, SectionHead, Stat } from "@/components/ui";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 export async function generateMetadata({
   params,
@@ -112,6 +113,11 @@ export default async function LoansPage({
           <Stat value={n("80%")} label={isEn ? "Special loan, no collateral" : "विशेष सापटी, धितो बिना"} hint={isEn ? "of your Retirement Amount" : "अवकाश रकमको"} />
         </div>
       </section>
+
+      {/* Free SSF course — chapter 8 covers SSF loans */}
+      <div className="container-page pb-10">
+        <SsfCourseCta placement="loans-hub" topic="loans" />
+      </div>
 
       {/* Products */}
       <section className="border-y border-ink-200 bg-ink-50">

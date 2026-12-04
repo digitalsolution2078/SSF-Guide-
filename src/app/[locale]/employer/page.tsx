@@ -14,6 +14,7 @@ import { PayrollSheet } from "@/components/employer/payroll-sheet";
 import { DeadlineCalendar } from "@/components/employer/deadline-calendar";
 import { Icon, type IconName } from "@/components/icons";
 import { Callout, LinkCard, PageHero, SectionHead, Stat } from "@/components/ui";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 const SOSYS_EMPLOYER_LOGIN = "https://sosys.ssf.gov.np/Modules/REGISTRATION/EmployerLogin.aspx";
 
@@ -148,6 +149,11 @@ export default async function EmployerHubPage({
           ))}
         </div>
       </section>
+
+      {/* Free SSF course — registration and contribution chapters */}
+      <div className="container-page pb-10">
+        <SsfCourseCta placement="employer-hub" topic="employer" />
+      </div>
 
       {/* Payroll sheet */}
       <section id="payroll" className="scroll-mt-20 border-y border-ink-200 bg-ink-50">

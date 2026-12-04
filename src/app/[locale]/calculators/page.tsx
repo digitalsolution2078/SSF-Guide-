@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { pageSeo } from "@/lib/seo";
 import { Icon, type IconName } from "@/components/icons";
 import { PageHero, SectionHead } from "@/components/ui";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 export async function generateMetadata({
   params,
@@ -304,6 +305,10 @@ export default async function FinancialToolsHub({
         }
         crumbs={[{ label: isEn ? "Home" : "गृहपृष्ठ", href: "/" }, { label: "Financial Tools" }]}
       />
+
+      <div className="container-page pt-10">
+        <SsfCourseCta placement="calculators" variant="inline" topic="contribution" />
+      </div>
 
       {GROUPS.map((g, gi) => (
         <section

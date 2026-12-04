@@ -2,6 +2,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BrandMark, Icon } from "./icons";
 import { SSF_HOTLINE, SSF_CALL_CENTER } from "@/content/ssf-offices";
+import { ssfCourseUrl } from "@/content/ssf-course";
+import { SsfCourseCta } from "./ssf-course-cta";
 
 export function SiteFooter() {
   const locale = useLocale();
@@ -16,6 +18,8 @@ export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-ink-200 bg-ink-50 pb-20 md:pb-0 print:hidden">
       <div className="container-page py-14">
+        {/* Site-wide pointer to the free SSF course — our main SSF update channel */}
+        <SsfCourseCta placement="footer" variant="inline" className="mb-12" />
         <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           {/* Brand + disclaimer */}
           <div className="col-span-2 md:col-span-1">
@@ -48,6 +52,9 @@ export function SiteFooter() {
             <div className={`${col} mt-4`}>
               <Link href="/school" className={link}>{n("school")}</Link>
               <Link href="/school/courses" className={link}>{n("courses")}</Link>
+              <a href={ssfCourseUrl("footer-links")} target="_blank" rel="noopener" className={`${link} font-semibold text-primary-700`}>
+                {isEn ? "SSF Full Course 2026 ↗" : "SSF पूर्ण कोर्स २०२६ ↗"}
+              </a>
               <Link href="/sector" className={link}>{n("sectors")}</Link>
               <Link href="/faq" className={link}>{n("faq")}</Link>
               <Link href="/blog" className={link}>{n("blog")}</Link>

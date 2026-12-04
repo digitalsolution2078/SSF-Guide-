@@ -6,6 +6,7 @@ import { toNe } from "@/content/ssf-stats";
 import { ClaimWizard } from "@/components/claim-wizard";
 import { Icon } from "@/components/icons";
 import { Callout, PageHero, SectionHead, Stat } from "@/components/ui";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 export async function generateMetadata({
   params,
@@ -96,6 +97,11 @@ export default async function ClaimsPage({
           <ClaimWizard initialType={sp.type} />
         </div>
       </section>
+
+      {/* Free SSF course — claim chapters */}
+      <div className="container-page py-10 print:hidden">
+        <SsfCourseCta placement="claims-hub" topic="claims" />
+      </div>
 
       {/* All claim types at a glance */}
       <section className="container-page py-14 print:hidden">

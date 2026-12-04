@@ -12,6 +12,7 @@ import {
 } from "@/content/ssf-stats";
 import { Icon } from "@/components/icons";
 import { Callout, PageHero, SectionHead, Stat } from "@/components/ui";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 export async function generateMetadata({
   params,
@@ -147,6 +148,10 @@ export default async function RatesPage({
           </a>
         </p>
       </section>
+
+      <div className="container-page pb-12">
+        <SsfCourseCta placement="rates" variant="inline" topic="contribution" />
+      </div>
 
       {/* Contribution rates */}
       <section className="border-t border-ink-200 bg-ink-50">

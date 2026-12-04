@@ -5,6 +5,7 @@ import { Icon } from "@/components/icons";
 import { PageHero } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageSeo } from "@/lib/seo";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 export const dynamic = "force-dynamic";
 
@@ -83,6 +84,10 @@ export default async function BlogIndexPage({
         }
         crumbs={[{ label: isEn ? "Home" : "गृहपृष्ठ", href: "/" }, { label: "Blog" }]}
       />
+
+      <div className="container-page pt-10 md:pt-12">
+        <SsfCourseCta placement="blog-index" variant="banner" />
+      </div>
 
       {featured && (
         <section className="container-page py-12 md:py-14">

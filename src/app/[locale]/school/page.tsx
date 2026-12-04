@@ -7,6 +7,7 @@ import { Icon } from "@/components/icons";
 import { PageHero } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageSeo } from "@/lib/seo";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 export async function generateMetadata({
   params,
@@ -45,6 +46,10 @@ export default async function SchoolIndexPage({
         }
         crumbs={[{ label: isEn ? "Home" : "गृहपृष्ठ", href: "/" }, { label: "SSF School" }]}
       />
+
+      <div className="container-page pt-10 md:pt-12">
+        <SsfCourseCta placement="school" variant="banner" />
+      </div>
 
       <section className="container-page py-12 md:py-14">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

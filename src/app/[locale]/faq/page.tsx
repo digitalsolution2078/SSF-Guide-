@@ -7,6 +7,7 @@ import { Icon } from "@/components/icons";
 import { PageHero } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { pageSeo } from "@/lib/seo";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 export const dynamic = "force-dynamic";
 
@@ -64,6 +65,7 @@ export default async function FaqIndexPage({
       />
 
       <div className="container-page py-12 md:py-14">
+        <SsfCourseCta placement="faq-index" variant="inline" className="mb-10" />
         <div className="space-y-12">
           {categories.map((c) => {
             const categoryFaqs = faqs.filter((f) => f.categorySlug === c.slug);

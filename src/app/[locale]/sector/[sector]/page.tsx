@@ -9,6 +9,8 @@ import { Link } from "@/i18n/navigation";
 import { pageSeo } from "@/lib/seo";
 import { Icon } from "@/components/icons";
 import { PageHero, SectionHead } from "@/components/ui";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
+import { courseTopicFor } from "@/content/ssf-course";
 
 export function generateStaticParams() {
   return sectors.map((s) => ({ sector: s.slug }));
@@ -102,6 +104,10 @@ export default async function SectorPage({
           </Link>
         </div>
       </section>
+
+      <div className="container-page pb-10">
+        <SsfCourseCta placement="sector" topic={courseTopicFor(s.slug)} />
+      </div>
 
       {/* relevant guides */}
       {guides.length > 0 && (

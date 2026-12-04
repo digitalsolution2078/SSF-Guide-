@@ -18,6 +18,7 @@ import { TestimonialsSection } from "@/components/testimonials-section";
 import { MySsfCard } from "@/components/my-ssf-card";
 import { Icon, type IconName } from "@/components/icons";
 import { SectionHead, Stat } from "@/components/ui";
+import { SsfCourseCta } from "@/components/ssf-course-cta";
 
 /** Curated "most read" guides — shown in a horizontal scroller on the home page. */
 const MOST_READ_SLUGS = [
@@ -223,6 +224,11 @@ function HomeContent({ locale }: { locale: string }) {
           </ul>
         </div>
       </section>
+
+      {/* ───────── Free SSF course — our main SSF update channel ───────── */}
+      <div className="container-page py-10">
+        <SsfCourseCta placement="home-banner" variant="banner" />
+      </div>
 
       {/* ───────── Hospital finder ───────── */}
       <section className="border-b border-ink-200 bg-health-50/60">
@@ -561,6 +567,7 @@ function HomeContent({ locale }: { locale: string }) {
               </Link>
             ))}
           </div>
+          <SsfCourseCta placement="home-updates" variant="inline" className="mt-6" />
         </section>
       )}
 
