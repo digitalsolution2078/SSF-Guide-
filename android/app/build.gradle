@@ -1,0 +1,91 @@
+// SSF Guide Nepal — Android app (Trusted Web Activity).
+// Opens https://ssf.digitalsolutionnepal.com full-screen in the user's browser
+// engine; all content comes from the website, so a site update is an app update.
+// Only bump versionCode/versionName when this Android project itself changes.
+plugins {
+    id 'com.android.application'
+}
+
+def twa = [
+    applicationId      : 'com.digitalsolutionnepal.ssfguide', // permanent once published
+    hostName           : 'ssf.digitalsolutionnepal.com',
+    launchPath         : '/',
+    name               : 'SSF Guide Nepal',
+    launcherName       : 'SSF Guide',
+    themeColor         : '#5B2D8E',
+    themeColorDark     : '#3B1C5D',
+    navigationColor    : '#FFFFFF',
+    navigationColorDark: '#1E1730',
+    dividerColor       : '#E7E3EF',
+    dividerColorDark   : '#3B1C5D',
+    backgroundColor    : '#FFFFFF',
+    splashFadeOutMs    : 300,
+    fallbackType       : 'customtabs',
+    orientation        : 'portrait',
+]
+
+// Release signing: put the upload key details in android/keystore.properties
+// (never committed). Without it, `bundleRelease` produces an unsigned bundle.
+def keystoreProps = new Properties()
+def keystoreFile = rootProject.file('keystore.properties')
+if (keystoreFile.exists()) keystoreFile.withInputStream { keystoreProps.load(it) }
+
+android {
+    namespace twa.applicationId
+    compileSdk 36
+
+    defaultConfig {
+        applicationId twa.applicationId
+        minSdk 24 // android-browser-helper 2.8 requires Android 7.0+
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+
+        resValue 'string', 'appName', twa.name
+        resValue 'string', 'launcherName', twa.launcherName
+        resValue 'string', 'launchUrl', "https://${twa.hostName}${twa.launchPath}"
+        resValue 'string', 'hostName', twa.hostName
+        resValue 'string', 'providerAuthority', "${twa.applicationId}.fileprovider"
+        resValue 'string', 'fallbackType', twa.fallbackType
+        resValue 'string', 'orientation', twa.orientation
+        resValue 'color', 'colorPrimary', twa.themeColor
+        resValue 'color', 'colorPrimaryDark', twa.themeColorDark
+        resValue 'color', 'navigationColor', twa.navigationColor
+        resValue 'color', 'navigationColorDark', twa.navigationColorDark
+        resValue 'color', 'navigationDividerColor', twa.dividerColor
+        resValue 'color', 'navigationDividerColorDark', twa.dividerColorDark
+        resValue 'color', 'backgroundColor', twa.backgroundColor
+        resValue 'integer', 'splashScreenFadeOutDuration', twa.splashFadeOutMs.toString()
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreProps['storeFile']) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            if (keystoreProps['storeFile']) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+}

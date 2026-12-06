@@ -19,10 +19,11 @@ export const legalDocs: Record<string, LegalDoc> = {
   privacy: {
     slug: "privacy",
     title: "गोपनीयता नीति",
-    lastUpdated: "१२ जुलाई २०२६",
+    lastUpdated: "६ डिसेम्बर २०२६",
     body: `## परिचय
 SSF Guide Nepal (https://ssf.digitalsolutionnepal.com) Digital Solution, Nepal द्वारा सञ्चालन गरिएको स्वतन्त्र शैक्षिक तथा सेवा-सहायता platform हो।
 यो सामाजिक सुरक्षा कोषको आधिकारिक website होइन र यसको सामाजिक सुरक्षा कोष वा नेपाल सरकारसँग कुनै आधिकारिक सम्बन्ध छैन। सामाजिक सुरक्षा कोषको आधिकारिक website ssf.gov.np हो।
+यो नीति SSF Guide Nepal Android app मा पनि लागू हुन्छ — app ले यही website खोल्छ र यहाँ उल्लेख गरिएभन्दा बढी केही सङ्कलन गर्दैन।
 यो गोपनीयता नीतिले हामीले कुन जानकारी सङ्कलन गर्छौँ, किन प्रयोग गर्छौँ र प्रयोगकर्ताले आफ्नो जानकारीमाथि के अधिकार राख्छन् भन्ने स्पष्ट गर्छ।
 ## हामीले सङ्कलन गर्ने जानकारी
 १. Assistance Request Form — KYC verification, SSF registration, profile correction वा employer onboarding सम्बन्धी सहायता अनुरोध गर्दा हामीले निम्न जानकारी सङ्कलन गर्न सक्छौँ:
@@ -39,7 +40,7 @@ SSF Guide Nepal (https://ssf.digitalsolutionnepal.com) Digital Solution, Nepal �
 - Marketing updates प्राप्त गर्ने वैकल्पिक consent
 Consent checkbox को विवरण र submission IP address प्रयोगकर्ताको सहमतिको प्रमाणका रूपमा सुरक्षित गरिन्छ।
 Marketing updates को consent पूर्ण रूपमा वैकल्पिक हुन्छ। Marketing consent नदिँदा सहायता अनुरोधमा कुनै असर पर्दैन।
-२. Ask SSF AI — Ask SSF AI मा प्रयोगकर्ताले लेखेका chat messages उत्तर तयार गर्न Google को Gemini API मार्फत process गरिन्छ।
+२. Ask SSF AI — Ask SSF AI मा प्रयोगकर्ताले लेखेका chat messages उत्तर तयार गर्न Google को Gemini API मार्फत process गरिन्छ। AI ले भरोसासाथ उत्तर दिन नसकेका प्रश्नको पाठ (नाम वा फोनबिना) सामग्री सुधार्न सुरक्षित राखिन्छ। कुनै AI उत्तरमा "रिपोर्ट गर्नुहोस्" थिच्नुभयो भने त्यो प्रश्न, उत्तर, छानेको कारण र ऐच्छिक टिप्पणी समीक्षाका लागि सुरक्षित हुन्छ; IP address सिधै राखिँदैन, दुरुपयोग रोक्न त्यसको hash मात्र राखिन्छ।
 AI Chat मा OTP, Password, Banking PIN, नागरिकता नम्बर, व्यक्तिगत document वा अन्य संवेदनशील जानकारी नलेख्नुहोस्। Chat मार्फत यस्ता विवरण उपलब्ध गराउन हामी अनुरोध गर्दैनौँ।
 ३. Calculators, Assessment र Checklists — यी प्रयोग गर्दा कुनै व्यक्तिगत विवरण सङ्कलन गरिँदैन।
 Checklist मा लगाइएका ticks तथा एकपटक देखाइने welcome popup को अवस्था प्रयोगकर्ताकै browser को localStorage मा मात्र सुरक्षित हुन्छ। यो जानकारी Digital Solution को server मा पठाइँदैन।
@@ -106,10 +107,11 @@ Platform, technology वा कानुनी आवश्यकतामा �
 ## English Summary
 SSF Guide Nepal collects limited information only when a user submits an assistance request. AI chat messages are processed through Google's Gemini API, while calculators, assessments, and checklists do not collect personal data. The platform does not collect documents, OTPs, passwords, banking details, or website payments, and users may request access, correction, or deletion of their data.`,
     titleEn: "Privacy Policy",
-    lastUpdatedEn: "12 July 2026",
+    lastUpdatedEn: "6 December 2026",
     bodyEn: `## Introduction
 SSF Guide Nepal (https://ssf.digitalsolutionnepal.com) is an independent educational and service-assistance platform operated by Digital Solution, Nepal.
 It is not the official website of the Social Security Fund and has no official relationship with the Social Security Fund or the Government of Nepal. The Social Security Fund's official website is ssf.gov.np.
+This policy also covers the SSF Guide Nepal Android app, which opens this same website and collects nothing beyond what is described here.
 This privacy policy explains what information we collect, why we use it, and what rights users have over their information.
 ## Information we collect
 1. Assistance Request Form — when you request help with KYC verification, SSF registration, profile correction, or employer onboarding, we may collect:
@@ -126,7 +128,7 @@ This privacy policy explains what information we collect, why we use it, and wha
 - Optional consent to receive marketing updates
 The consent checkbox text and submission IP address are stored as evidence of the user's consent.
 Marketing consent is entirely optional. Declining marketing consent has no effect on your assistance request.
-2. Ask SSF AI — chat messages users write in Ask SSF AI are processed through Google's Gemini API to prepare answers.
+2. Ask SSF AI — chat messages users write in Ask SSF AI are processed through Google's Gemini API to prepare answers. The text of questions the AI could not answer confidently is kept (without any name or phone number) to improve our content. If you tap "Report" on an AI answer, that question, the answer, the reason you chose and your optional note are kept for review; your IP address is not stored, only a one-way hash of it to prevent abuse.
 Do not write OTPs, passwords, banking PINs, citizenship numbers, personal documents, or other sensitive information in the AI chat. We do not ask for such details through chat.
 3. Calculators, Assessment, and Checklists — no personal details are collected when using these.
 Checklist ticks and the state of the one-time welcome popup are stored only in your browser's localStorage. This information is not sent to Digital Solution's server.

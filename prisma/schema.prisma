@@ -701,3 +701,23 @@ model HospitalReport {
 
   @@index([hospitalId, status])
 }
+
+/// In-app report of an AI chatbot answer (Google Play generative-AI policy:
+/// users must be able to flag AI output without leaving the app).
+model AiAnswerReport {
+  id        String   @id @default(cuid())
+  /// the user's question that produced the answer (≤500 chars)
+  question  String
+  /// the AI answer being reported (≤4000 chars)
+  answer    String
+  /// WRONG | OFFENSIVE | OUTDATED | OTHER
+  reason    String
+  note      String?
+  locale    String?
+  /// OPEN | RESOLVED
+  status    String   @default("OPEN")
+  ipHash    String?
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import { Icon } from "./icons";
+import { isInstalledApp } from "@/lib/app-context";
 
 const KEY = "ssf_install_prompt_v1";
 
@@ -18,6 +19,7 @@ export function InstallAppBanner() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
+    if (isInstalledApp()) return; // already the app — nothing to install
     try {
       if (localStorage.getItem(KEY)) return;
     } catch {

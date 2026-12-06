@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#5B2D8E"/>
-  <text x="256" y="300" font-family="Arial, sans-serif" font-size="150" font-weight="bold" fill="#ffffff" text-anchor="middle">SSF</text>
-  <text x="256" y="400" font-family="Arial, sans-serif" font-size="56" fill="#F9A03F" text-anchor="middle">Guide</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#5B2D8E"/><path d="M16 6.5 23.5 9.3v6.2c0 5-3.2 8.4-7.5 10-4.3-1.6-7.5-5-7.5-10V9.3z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 11.5v8M12 15.5h8" stroke="#F26B1D" stroke-width="2.4" stroke-linecap="round"/></svg>

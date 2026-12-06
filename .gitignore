@@ -34,3 +34,14 @@ yarn-error.log*
 
 # generated on the VPS by deploy/connect-traefik.sh — never committed
 docker-compose.override.yml
+
+# Android app (android/) — build output and signing secrets never go in git
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+/android/keystore.properties
+*.jks
+*.keystore
+*.apk
+*.aab

@@ -31,6 +31,9 @@ services:
       VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:mail@digitalsolutionnepal.com}
       # Shared secret for the daily /api/push/cron call (deploy/enable-push-cron.sh)
       CRON_SECRET: ${CRON_SECRET:-}
+      # Android app (Google Play): SHA-256 of the app signing certificate(s),
+      # comma-separated — served at /.well-known/assetlinks.json
+      ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
     depends_on:
       db:
         condition: service_healthy

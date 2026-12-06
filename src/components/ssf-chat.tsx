@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Icon } from "./icons";
+import { ChatReport } from "./chat-report";
 
 type Confidence = "VERIFIED" | "CONDITIONAL" | "INSUFFICIENT" | "UNSUPPORTED";
 
@@ -271,6 +272,13 @@ export function SsfChat() {
                 {isEn ? "Get help from Digital Solution" : "Digital Solution बाट सहायता लिनुहोस्"}
                 <Icon name="arrowRight" size={14} />
               </Link>
+            )}
+            {/* Report AI output in-app (Google Play generative-AI policy) */}
+            {m.role === "model" && m.confidence && (
+              <ChatReport
+                question={messages[i - 1]?.role === "user" ? messages[i - 1].text : ""}
+                answer={m.text}
+              />
             )}
           </div>
         ))}

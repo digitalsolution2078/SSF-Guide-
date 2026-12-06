@@ -33,6 +33,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/admin/notifications", label: "Push Notifications", icon: "🔔" },
       { href: "/admin/questions", label: "Unanswered Qs", icon: "❓" },
+      { href: "/admin/ai-reports", label: "AI Answer Reports", icon: "🚩" },
     ],
   },
   {

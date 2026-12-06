@@ -12,6 +12,7 @@ import { InstallAppBanner } from "@/components/install-app-banner";
 import { FloatingActions } from "@/components/floating-actions";
 import { Analytics } from "@/components/analytics";
 import { PushOptIn } from "@/components/push-optin";
+import { ServiceWorkerRegister } from "@/components/sw-register";
 import "../globals.css";
 
 // Body — Noto Sans Devanagari: the most legible Devanagari UI face, with a
@@ -50,6 +51,13 @@ export const metadata: Metadata = {
     "वैदेशिक रोजगार SSF",
   ],
   manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
   openGraph: {
     type: "website",
     siteName: "SSF Guide Nepal",
@@ -153,6 +161,7 @@ export default async function LocaleLayout({
           <FloatingActions />
           <InstallAppBanner />
           <PushOptIn />
+          <ServiceWorkerRegister />
         </NextIntlClientProvider>
       </body>
     </html>

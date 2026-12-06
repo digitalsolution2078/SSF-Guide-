@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5B2D8E">
+<meta name="robots" content="noindex">
+<title>इन्टरनेट छैन — SSF Guide Nepal</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: #F7F5FB; color: #1E1730;
+    font-family: system-ui, -apple-system, "Noto Sans Devanagari", "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .mark { width: 72px; height: 72px; margin: 0 auto 20px; }
+  h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; }
+  p { margin: 0 0 6px; color: #554B6B; font-size: 15px; line-height: 1.6; }
+  .en { color: #8A819C; font-size: 14px; }
+  button { margin-top: 24px; width: 100%; border: 0; border-radius: 12px; padding: 14px 18px;
+    background: #5B2D8E; color: #fff; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
+  button:active { background: #4B2476; }
+  ul { margin: 28px 0 0; padding: 16px 18px; list-style: none; text-align: left; background: #fff;
+    border: 1px solid #E7E3EF; border-radius: 14px; font-size: 14px; color: #554B6B; line-height: 1.7; }
+  li::before { content: "• "; color: #F26B1D; }
+  .help { margin-top: 18px; font-size: 13px; }
+  a { color: #5B2D8E; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="9" fill="#5B2D8E"/>
+    <path d="M16 6.5 23.5 9.3v6.2c0 5-3.2 8.4-7.5 10-4.3-1.6-7.5-5-7.5-10V9.3z" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M16 11.5v8M12 15.5h8" stroke="#F26B1D" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+  <h1>इन्टरनेट जडान छैन</h1>
+  <p>यो पेज खोल्न इन्टरनेट चाहिन्छ। जडान फर्किनेबित्तिकै पेज आफैं खुल्छ।</p>
+  <p class="en">You're offline. This page will reload by itself when you're back online.</p>
+  <button type="button" onclick="location.reload()">फेरि प्रयास गर्नुहोस् · Try again</button>
+  <ul>
+    <li>Wi-Fi वा mobile data खुला छ कि जाँच्नुहोस्।</li>
+    <li>Airplane mode बन्द छ कि हेर्नुहोस्।</li>
+    <li>SSF को आधिकारिक हटलाइन: <strong>1116</strong> (टोल फ्री)</li>
+  </ul>
+  <p class="help">SSF Guide Nepal · Digital Solution</p>
+</main>
+<script>
+  // Reload automatically as soon as the connection comes back.
+  window.addEventListener("online", function () { location.reload(); });
+</script>
+</body>
+</html>
