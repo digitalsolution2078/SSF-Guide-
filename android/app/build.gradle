@@ -20,7 +20,9 @@ def twa = [
     dividerColorDark   : '#3B1C5D',
     backgroundColor    : '#FFFFFF',
     splashFadeOutMs    : 300,
-    fallbackType       : 'customtabs',
+    // 'webview': phones without a Trusted-Web-Activity browser still open the
+    // site inside the app (WebViewFallbackActivity) instead of failing.
+    fallbackType       : 'webview',
     orientation        : 'portrait',
 ]
 
@@ -38,8 +40,8 @@ android {
         applicationId twa.applicationId
         minSdk 24 // android-browser-helper 2.8 requires Android 7.0+
         targetSdk 36
-        versionCode 1
-        versionName '1.0.0'
+        versionCode 2
+        versionName '1.0.1'
 
         resValue 'string', 'appName', twa.name
         resValue 'string', 'launcherName', twa.launcherName
@@ -72,6 +74,10 @@ android {
     buildTypes {
         release {
             minifyEnabled true
+            // Standard Android keep rules (Parcelable CREATORs, enums, @Keep …).
+            // Classes the library refers to by name must also be declared in the
+            // manifest — see ManageDataLauncherActivity there.
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
             if (keystoreProps['storeFile']) signingConfig signingConfigs.release
         }
     }
@@ -88,4 +94,25 @@ android {
 
 dependencies {
     implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+}
+
+// Guard against the v1.0.0 launch crash: android-browser-helper toggles these
+// components by class at startup, so each must be declared in the merged
+// manifest or Android throws "Component class … does not exist" on open.
+def requiredTwaComponents = [
+    'com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity',
+    'com.google.androidbrowserhelper.trusted.WebViewFallbackActivity',
+]
+tasks.matching { it.name ==~ /process(Debug|Release)MainManifest/ }.configureEach { task ->
+    task.doLast {
+        def merged = task.outputs.files.files
+            .collectMany { it.isDirectory() ? it.listFiles().toList() : [it] }
+            .find { it.name == 'AndroidManifest.xml' }
+        if (merged == null) return
+        def text = merged.text
+        def missing = requiredTwaComponents.findAll { !text.contains("android:name=\"${it}\"") }
+        if (missing) {
+            throw new GradleException("AndroidManifest.xml must declare: ${missing.join(', ')} (see v1.0.0 crash)")
+        }
+    }
 }

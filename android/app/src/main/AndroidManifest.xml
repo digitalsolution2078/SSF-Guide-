@@ -12,6 +12,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/appName"
         android:supportsRtl="true"
+        android:manageSpaceActivity="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
         android:theme="@android:style/Theme.Translucent.NoTitleBar">
 
         <!-- Digital Asset Links: this app ↔ https://ssf.digitalsolutionnepal.com -->
@@ -81,11 +82,25 @@
             </intent-filter>
         </activity>
 
+        <!-- REQUIRED. android-browser-helper's LauncherActivity enables/disables this
+             component on every launch (Android 7.1+) to manage the "Site settings"
+             shortcut. If it is not declared, PackageManager throws
+             IllegalArgumentException("Component class … does not exist") and the
+             app crashes right after opening — the cause of the v1.0.0 Play rejection. -->
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL"
+                android:value="@string/launchUrl" />
+        </activity>
+
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
 
+        <!-- Used when the phone has no browser that supports Trusted Web Activities. -->
         <activity
             android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"
-            android:configChanges="orientation|screenSize" />
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

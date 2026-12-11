@@ -270,6 +270,12 @@ keep this form matching what actually happens.
 
 ## 5. Updating the app later
 
+* Release history and the 1.0.0 crash fix: see `android/CHANGELOG.md`.
+* Before every upload, install the release build on a phone or emulator
+  (`bundletool build-apks --mode=universal` on the signed `.aab`) and open it
+  once. The build now fails if a component the library needs is missing from
+  the manifest, but a launch test is still the real check.
+
 * Website content, guides, calculators, AI answers → just deploy the website;
   no new app release needed.
 * Changes inside `android/` (icon, colours, name, Android version targets) →
